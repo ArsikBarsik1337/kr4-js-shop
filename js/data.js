@@ -1,147 +1,123 @@
-/* =========================================================
-   data.js — данные магазина.
-   products   — массив из 10 товаров с одинаковой структурой;
-   categories — категории (совпадают со значениями фильтра);
-   promoCodes — промокоды для корзины.
-   ========================================================= */
-
-/*
-  Структура товара (одинаковая у всех):
-  id              — уникальный номер;
-  title           — название;
-  category        — id категории из массива categories;
-  price           — цена без скидки, число;
-  discountPercent — скидка в процентах (0 — без скидки);
-  isAvailable     — есть ли товар в наличии;
-  isNew           — показывать ли бейдж «Новинка»;
-  description     — краткое описание;
-  image           — путь к изображению.
-*/
 const products = [
   {
     id: 1,
-    title: 'Телифон',
-    category: 'arachnids',
-    price: 6000,
+    title: 'Комплект из двух петличных микрофонов',
+    category: 'wireless_microphones',
+    price: 1500,
     discountPercent: 10,
     isAvailable: true,
     isNew: false,
-    description: 'Относится к отряду тропических и субтропических паукообразных.',
-    image: 'images/telifon-640.webp'
+    description: 'Два беспроводных микрофона с клипсами и приёмник USB-C для записи диалогов и интервью.',
+    image: 'images/dvepetlichki.webp'
   },
   {
     id: 2,
-    title: 'Козявка',
-    category: 'beetles',
+    title: 'Карманный диктофон с дисплеем',
+    category: 'voice_recorders',
     price: 2000,
     discountPercent: 0,
     isAvailable: false,
     isNew: false,
-    description: 'Относится к подсемейству жуков из семейства листоедов.',
-    image: 'images/kozyavka.webp'
+    description: 'Портативный диктофон с цветным дисплеем и кнопками управления записью и воспроизведением.',
+    image: 'images/portdict.webp'
   },
   {
     id: 3,
-    title: 'Майка',
-    category: 'beetles',
+    title: 'Петличный микрофон для смартфона',
+    category: 'wireless_microphones',
     price: 1000,
     discountPercent: 0,
     isAvailable: true,
     isNew: false,
-    description: 'Относится к роду нарывников из подсемейства Meloinae.',
-    image: 'images/maika.webp'
+    description: 'Беспроводная петличка с клипсой и компактным приёмником для записи видео на смартфон.',
+    image: 'images/petlichka.webp'
   },
   {
     id: 4,
-    title: 'Притворяшка',
-    category: 'beetles',
-    price: 3500,
+    title: 'Мини-диктофон с USB-C',
+    category: 'voice_recorders',
+    price: 22900,
     discountPercent: 0,
     isAvailable: true,
     isNew: true,
-    description: 'Жуки мелких размеров. Усики пиловидные или нитевидные, не имеют увеличенных последних члеников.',
-    image: 'images/pritvoryashka.webp'
+    description: 'Компактный диктофон с разъёмом USB-C для записи голосовых заметок.',
+    image: 'images/minidict.webp'
   },
   {
     id: 5,
-    title: 'Дедка обыкновенный',
-    category: 'winged_insects',
-    price: 4200,
+    title: 'Карманный FM-приёмник',
+    category: 'radio_receivers',
+    price: 1300,
     discountPercent: 5,
     isAvailable: true,
     isNew: false,
-    description: 'Глаза голубовато-зеленого или серо-зеленого цвета, разделены жёлтым лбом.',
-    image: 'images/dedka.webp'
+    description: 'Портативное FM-радио с цифровым дисплеем и проводными наушниками.',
+    image: 'images/pocketradio.webp'
   },
   {
     id: 6,
-    title: 'Медляк-вещатель',
-    category: 'beetles',
+    title: 'Стереодиктофон для интервью',
+    category: 'voice_recorders',
     price: 5500,
     discountPercent: 0,
     isAvailable: true,
     isNew: false,
-    description: 'Живут в подвалах.',
-    image: 'images/medlyak.webp'
+    description: 'Диктофон с двумя встроенными микрофонами и дисплеем для записи интервью и выступлений.',
+    image: 'images/stereodict.webp'
   },
   {
     id: 7,
-    title: 'Фигня мелкая',
-    category: 'winged_insects',
-    price: 7500,
+    title: 'Карманный детектор радиосигналов',
+    category: 'bug_detectors',
+    price: 25800,
     discountPercent: 5,
     isAvailable: true,
     isNew: true,
-    description: 'Вид бабочек рода Fignya семейства слизневидок.',
-    image: 'images/fignya.webp'
+    description: 'Компактный индикатор радиоизлучения с дисплеем и кнопками управления.',
+    image: 'images/detector.webp'
   },
   {
     id: 8,
-    title: 'Притворяшка-вор',
-    category: 'beetles',
-    price: 1500,
+    title: 'Беспроводной радиомикрофон',
+    category: 'wireless_microphones',
+    price: 17000,
     discountPercent: 0,
     isAvailable: true,
     isNew: true,
-    description: 'Самец бурый, самка чёрная с овальными надкрыльями.',
-    image: 'images/vor.webp'
+    description: 'Микрофон-передатчик для записи речи на совместимый беспроводной приёмник.',
+    image: 'images/radiomic.webp'
   },
   {
     id: 9,
-    title: 'Страшила невероятная',
-    category: 'winged_insects',
-    price: 99999,
+    title: 'Детектор радиосигналов с батарейным питанием',
+    category: 'bug_detectors',
+    price: 25800,
     discountPercent: 0,
     isAvailable: false,
     isNew: false,
-    description: 'Ископаемый вид двукрылых насекомых из отложений юрского периода Сибири.',
-    image: 'images/strashila.webp'
+    description: 'Портативный детектор с экраном и кнопками выбора режима.',
+    image: 'images/ddetector.webp'
   },
   {
     id: 10,
-    title: 'Карапузик',
-    category: 'beetles',
-    price: 1200,
+    title: 'Компактный диктофон S16',
+    category: 'voice_recorders',
+    price: 17260,
     discountPercent: 0,
     isAvailable: true,
     isNew: false,
-    description: 'Длиной от 1 до 25 мм, но обычно их размеры не превышают 10 мм.',
-    image: 'images/karapuzik.webp'
+    description: 'Диктофон в плоском корпусе с переключателем режима и индикатором зарядки.',
+    image: 'images/voicedict.webp'
   }
 ];
 
 const categories = [
-  { id: 'beetles', title: 'Жуки' },
-  { id: 'arachnids', title: 'Паукообразные' },
-  { id: 'winged_insects', title: 'Крылатые насекомые' }
+  { id: 'voice_recorders', title: 'Диктофоны' },
+  { id: 'wireless_microphones', title: 'Беспроводные микрофоны' },
+  { id: 'bug_detectors', title: 'Детекторы жучков' },
+  { id: 'radio_receivers', title: 'Радиоприёмники' }
 ];
 
-/*
-  Промокоды.
-  type: 'percent' — скидка в процентах от суммы товаров,
-        'fixed'   — фиксированная сумма в рублях;
-  minTotal      — минимальная сумма заказа, с которой код действует.
-*/
 const promoCodes = {
   BUGS10: { type: 'percent', value: 10, description: 'Скидка 10% на заказ' },
   WELCOME500: { type: 'fixed', value: 500, minTotal: 3000, description: 'Скидка 500 руб. при заказе от 3 000 руб.' }

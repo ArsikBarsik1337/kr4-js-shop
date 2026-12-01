@@ -1,11 +1,3 @@
-/* =========================================================
-   modal.js — модальное окно быстрой заявки (index.html и
-   product.html). Окно — это элемент <dialog>, который
-   открывается через showModal(): фокус остаётся внутри окна,
-   Escape закрывает его, после закрытия фокус возвращается
-   на кнопку, открывшую окно.
-   ========================================================= */
-
 const orderDialog = document.querySelector('#order-dialog');
 
 function initOrderDialog() {
@@ -14,7 +6,6 @@ function initOrderDialog() {
   const closeButton = orderDialog.querySelector('#close-order-dialog');
   const orderForm = orderDialog.querySelector('form');
 
-  // Делегирование: работает и для кнопок, добавленных скриптом позже.
   document.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-product]');
 
@@ -33,7 +24,6 @@ function initOrderDialog() {
 
   closeButton.addEventListener('click', () => orderDialog.close());
 
-  // Клик по затемнённому фону (вне области окна) закрывает окно.
   orderDialog.addEventListener('click', (event) => {
     if (event.target !== orderDialog) {
       return;
@@ -48,7 +38,6 @@ function initOrderDialog() {
     }
   });
 
-  // При закрытии форма очищается вместе с ошибками и сообщениями.
   orderDialog.addEventListener('close', () => orderForm.reset());
 }
 

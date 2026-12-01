@@ -61,33 +61,28 @@
 <main id="main" class="main">
     <section class="hero">
   <div class="hero__content">
-    <h1 class="hero__title">Интернет-магазин насекомых</h1>
+    <h1 class="hero__title">Магазин Жучков</h1>
     <p>
-      Это стартовая страница онлайн-магазина насекомых.
-      Здесь вы можете ознакомиться с информацией о нас
-      и о популярных товарах.
+      Диктофоны для заметок и интервью, беспроводные микрофоны,
+      радиоприёмники и детекторы радиосигналов.
     </p>
     <a class="button button--primary" href="#popular">Перейти к товарам</a>
   </div>
-    <picture>
-  <source media="(min-width: 1200px)" srcset="images/hero-desktop.webp">
-  <source media="(min-width: 768px)" srcset="images/hero-tablet.webp">
   <img
-    src="images/hero-mobile.webp"
-    alt="Каталог насекомых"
-    width="640"
-    height="360"
+    src="images/banner.webp"
+    alt=""
+    width="679"
+    height="452"
     class="hero__image"
   >
-</picture>
 
   </section>
 
   <section class="section" id="advantages">
     <h2>Преимущества нашего магазина</h2>
     <ul class="advantages-list">
-      <li>огромное разнообразие видов;</li>
-      <li>отличное состояние животных;</li>
+      <li>поиск техники по категории и цене;</li>
+      <li>информация о наличии в каждой карточке;</li>
       <li>быстрая доставка;</li>
       <li>низкие цены.</li>
     </ul>
@@ -99,29 +94,21 @@
   <div class="products-grid">
     <article class="product-card product-card--featured">
       <span class="product-card__badge product-card__badge--new">Новинка</span>
-
       <img
-        src="images/telifon.webp"
-        srcset="images/telifon-480.webp 480w,
-                images/telifon-640.webp 640w,
-                images/telifon-960.webp 960w"
-        sizes="(max-width: 639px) 100vw,
-               (max-width: 1023px) 50vw,
-               33vw"
-        alt="Телифон"
-        width="640"
-        height="480"
-        loading="lazy"
         class="product-card__image"
+        src="images/minidict.webp"
+        alt="Мини-диктофон с USB-C"
+        width="1000"
+        height="1000"
+        loading="lazy"
       >
-
-      <h3 class="product-card__title">Телифон</h3>
-      <p class="product-card__description">Относится к отряду тропических и субтропических паукообразных.</p>
-      <p class="product-card__price">Цена: 6000 руб.</p>
+      <h3 class="product-card__title">Мини-диктофон с USB-C</h3>
+      <p class="product-card__description">Компактный диктофон с разъёмом USB-C для записи голосовых заметок.</p>
+      <p class="product-card__price">Цена: 22 900 руб.</p>
       <button
         class="button product-card__button"
         type="button"
-        data-product="Телифон"
+        data-product="Мини-диктофон с USB-C"
       >
         Заказать
       </button>
@@ -131,20 +118,19 @@
       <span class="product-card__badge">Хит</span>
       <img
         class="product-card__image"
-        src="images/kozyavka.webp"
-        alt="Козявка"
-        width="300"
-        height="200"
+        src="images/dvepetlichki.webp"
+        alt="Комплект из двух петличных микрофонов"
+        width="1481"
+        height="1500"
         loading="lazy"
       >
-      
-      <h3 class="product-card__title">Козявка</h3>
-      <p class="product-card__description">Относится к подсемейству жуков из семейства листоедов.</p>
-      <p class="product-card__price">Цена: 2000 руб.</p>
+      <h3 class="product-card__title">Комплект из двух петличных микрофонов</h3>
+      <p class="product-card__description">Два беспроводных микрофона с клипсами и приёмник USB-C для записи диалогов и интервью.</p>
+      <p class="product-card__price">Цена: 1 350 руб. <s>1 500 руб.</s></p>
       <button
         class="button product-card__button"
         type="button"
-        data-product="Козявка"
+        data-product="Комплект из двух петличных микрофонов"
       >
         Заказать
       </button>
@@ -154,19 +140,19 @@
       <span class="product-card__badge">Скидка</span>
       <img
         class="product-card__image"
-        src="images/maika.webp"
-        alt="Майка"
-        width="300"
-        height="200"
+        src="images/detector.webp"
+        alt="Карманный детектор радиосигналов"
+        width="1000"
+        height="1000"
         loading="lazy"
       >
-      <h3 class="product-card__title">Майка</h3>
-      <p class="product-card__description">Относится к роду нарывников из подсемейства Meloinae.</p>
-      <p class="product-card__price">Цена: 900 руб. <s>1000 руб.</s></p>
+      <h3 class="product-card__title">Карманный детектор радиосигналов</h3>
+      <p class="product-card__description">Компактный индикатор радиоизлучения с дисплеем и кнопками управления.</p>
+      <p class="product-card__price">Цена: 24 510 руб. <s>25 800 руб.</s></p>
       <button
         class="button product-card__button"
         type="button"
-        data-product="Майка"
+        data-product="Карманный детектор радиосигналов"
       >
         Заказать
       </button>
@@ -177,9 +163,8 @@
   <aside class="aside-info">
     <h2>Информация для покупателей</h2>
     <p>
-      Вы можете приобрести насекомых.
-      Можете оставить заявку на консультацию
-      у эксперта в области членистоногих.
+      В карточке товара указаны цена и наличие. Если нужна помощь с выбором
+      устройства, задайте вопрос через форму на странице «Контакты».
     </p>
   </aside>
 

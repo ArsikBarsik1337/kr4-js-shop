@@ -1,9 +1,3 @@
-/* =========================================================
-   product.js — страница product.html.
-   Показывает товар по адресу product.html?id=3.
-   Если id не указан — показывается первый товар.
-   ========================================================= */
-
 const productDetails = document.querySelector('[data-product-details]');
 const productMissing = document.querySelector('[data-product-missing]');
 

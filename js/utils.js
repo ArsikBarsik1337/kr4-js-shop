@@ -1,17 +1,9 @@
-/* =========================================================
-   utils.js — общие вспомогательные функции.
-   Здесь нет логики конкретных страниц: только то, что нужно
-   в нескольких файлах (форматирование, создание элементов,
-   сообщения). Благодаря этому код не дублируется.
-   ========================================================= */
-
 const MAX_QUANTITY = 10;
 
 function formatPrice(value) {
   return `${Number(value).toLocaleString('ru-RU')} руб.`;
 }
 
-// Цена со скидкой. Скидка хранится в процентах в поле discountPercent.
 function getDiscountedPrice(product) {
   return Math.round(product.price * (100 - product.discountPercent) / 100);
 }
@@ -25,7 +17,6 @@ function getCategoryTitle(categoryId) {
   return category ? category.title : 'Без категории';
 }
 
-// Склонение: pluralize(2, ['товар', 'товара', 'товаров']) → «товара»
 function pluralize(count, forms) {
   const lastTwo = Math.abs(count) % 100;
   const lastOne = lastTwo % 10;
@@ -45,7 +36,6 @@ function pluralize(count, forms) {
   return forms[2];
 }
 
-// Бейджи карточки вычисляются по данным товара, отдельно их хранить не нужно.
 function getProductBadges(product) {
   const badges = [];
 
@@ -60,9 +50,6 @@ function getProductBadges(product) {
   return badges;
 }
 
-// Короткая обёртка над document.createElement.
-// Весь текст попадает в элемент через textContent, поэтому
-// разметка из данных не выполняется (защита от XSS).
 function createElement(tagName, options = {}) {
   const element = document.createElement(tagName);
 
@@ -83,8 +70,6 @@ function createElement(tagName, options = {}) {
   return element;
 }
 
-// Выводит сообщение в блок состояния (role="status").
-// type: 'success' | 'error' | 'info'. Пустой блок скрывается в CSS (:empty).
 function setMessage(element, text, type) {
   if (!element) {
     return;
@@ -98,7 +83,6 @@ function setMessage(element, text, type) {
   }
 }
 
-// Всплывающее уведомление вместо диалога alert.
 function showToast(message) {
   let region = document.querySelector('.toast-region');
 
@@ -110,7 +94,6 @@ function showToast(message) {
     document.body.append(region);
   }
 
-  // Показываем только последнее уведомление, чтобы они не копились стопкой.
   const toast = createElement('p', { className: 'toast', text: message });
   region.replaceChildren(toast);
 
