@@ -1,13 +1,3 @@
-/* =========================================================
-   main.js — общая инициализация, подключается на всех страницах
-   последним. Содержит то, что нужно каждой странице:
-   меню, кнопку «Наверх» и название карты.
-   Каждая функция сама проверяет, есть ли нужные элементы
-   на странице, поэтому ошибок в консоли нет.
-   ========================================================= */
-
-/* ---------- Навигация ---------- */
-
 function initThemeToggle() {
   const button = document.querySelector('[data-theme-toggle]');
   if (!button) return;
@@ -58,8 +48,6 @@ function initNavigation() {
   });
 }
 
-/* ---------- Кнопка «Наверх» ---------- */
-
 function initScrollTopButton() {
   const buttonUp = document.querySelector('.button-up');
 
@@ -73,9 +61,6 @@ function initScrollTopButton() {
   });
 }
 
-/* ---------- Карта на странице контактов ---------- */
-
-// Карта подключается внешним скриптом позже, поэтому ждём появления iframe.
 function initMapTitle() {
   const mapWrapper = document.querySelector('.map-wrapper');
 

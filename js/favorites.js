@@ -1,9 +1,3 @@
-/* =========================================================
-   favorites.js — избранные товары.
-   Хранится массив id в localStorage. После изменения
-   посылается событие 'favorites:changed'.
-   ========================================================= */
-
 let favoriteIds = loadFavorites();
 
 function loadFavorites() {
@@ -30,7 +24,6 @@ function isFavorite(productId) {
   return favoriteIds.includes(productId);
 }
 
-// Добавляет или убирает товар. Возвращает true, если товар теперь в избранном.
 function toggleFavorite(productId) {
   if (!findProductById(productId)) {
     return false;
@@ -55,8 +48,6 @@ function updateFavoriteBadges() {
   });
 }
 
-// Кнопка избранного: состояние показывает aria-pressed,
-// подписи лежат в data-атрибутах кнопки.
 function updateFavoriteButton(button, productId) {
   const active = isFavorite(productId);
 

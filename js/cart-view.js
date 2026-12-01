@@ -1,10 +1,3 @@
-/* =========================================================
-   cart-view.js — отображение корзины.
-   cart.html  — список товаров, количество, удаление, промокод;
-   order.html — краткая сводка заказа рядом с формой.
-   Расчёты берутся из cart.js, здесь только разметка.
-   ========================================================= */
-
 const cartList = document.querySelector('[data-cart-list]');
 const cartContent = document.querySelector('[data-cart-content]');
 const cartEmpty = document.querySelector('[data-cart-empty]');
@@ -17,8 +10,6 @@ const promoMessage = document.querySelector('[data-promo-message]');
 const removePromoButton = document.querySelector('[data-action="remove-promo"]');
 const orderSummary = document.querySelector('[data-order-summary]');
 
-/* ---------- Общие части ---------- */
-
 function createTotalsRow(label, value, modifier) {
   const row = createElement('div', { className: `cart-totals__row ${modifier || ''}` });
 
@@ -30,7 +21,6 @@ function createTotalsRow(label, value, modifier) {
   return row;
 }
 
-// Блок «Итого»: используется и в корзине, и на странице оформления.
 function createTotalsList(totals) {
   const list = createElement('dl', { className: 'cart-totals' });
 
@@ -69,8 +59,6 @@ function createPriceText(product, unitPrice) {
 
   return price;
 }
-
-/* ---------- Страница корзины ---------- */
 
 function createQuantityButton(action, text, label, line) {
   const button = createElement('button', {
@@ -146,7 +134,6 @@ function renderCartPage() {
   const totals = calculateTotals();
   const hasItems = lines.length > 0;
 
-  // Пустое состояние: вместо списка показываем подсказку со ссылкой на каталог.
   cartContent.hidden = !hasItems;
   cartEmpty.hidden = hasItems;
 
@@ -164,8 +151,6 @@ function renderCartPage() {
   }
 }
 
-// После перерисовки возвращаем фокус на ту же кнопку, чтобы клавиатурой
-// можно было нажимать «+» несколько раз подряд.
 function restoreFocus(action, productId) {
   const selector = `[data-action="${action}"][data-product-id="${productId}"]`;
   const button = cartList.querySelector(selector);
@@ -242,8 +227,6 @@ function initCartPage() {
   document.addEventListener('cart:changed', renderCartPage);
   renderCartPage();
 }
-
-/* ---------- Сводка на странице оформления ---------- */
 
 function renderOrderSummary() {
   const lines = getCartLines();

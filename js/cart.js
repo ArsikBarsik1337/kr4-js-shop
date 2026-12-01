@@ -1,19 +1,6 @@
-/* =========================================================
-   cart.js — состояние корзины, расчёты и промокод.
-   Здесь нет разметки страницы (её строит cart-view.js).
-   Корзина хранится как массив { id, quantity } и сохраняется
-   в localStorage. После любого изменения посылается событие
-   'cart:changed', на которое подписаны остальные файлы.
-   ========================================================= */
-
 let cartItems = loadCart();
 let appliedPromoCode = loadPromoCode();
 
-/* ---------- Загрузка и сохранение ---------- */
-
-// Данные из localStorage проверяются: туда могли попасть чужие или
-// повреждённые значения. Из хранилища берём только id и количество,
-// а название и цену всегда берём из массива products.
 function loadCart() {
   const storedItems = loadFromStorage(STORAGE_KEYS.cart, []);
 
@@ -56,8 +43,6 @@ function saveCart() {
   notifyCartChanged();
 }
 
-/* ---------- Действия с корзиной ---------- */
-
 function getCartQuantity(productId) {
   const item = cartItems.find((cartItem) => cartItem.id === productId);
   return item ? item.quantity : 0;
@@ -95,7 +80,6 @@ function removeFromCart(productId) {
   saveCart();
 }
 
-// delta = +1 или -1. Если количество стало 0 — товар удаляется.
 function changeQuantity(productId, delta) {
   const item = cartItems.find((cartItem) => cartItem.id === productId);
 
@@ -118,15 +102,12 @@ function changeQuantity(productId, delta) {
   saveCart();
 }
 
-// Очистка корзины сбрасывает и применённый промокод.
 function clearCart() {
   cartItems = [];
   appliedPromoCode = null;
   removeFromStorage(STORAGE_KEYS.promo);
   saveCart();
 }
-
-/* ---------- Промокод ---------- */
 
 function getAppliedPromo() {
   return appliedPromoCode ? promoCodes[appliedPromoCode] : null;
@@ -183,9 +164,6 @@ function removePromoCode() {
   notifyCartChanged();
 }
 
-/* ---------- Расчёты ---------- */
-
-// Строки корзины: товар из каталога + количество + цены.
 function getCartLines() {
   return cartItems.map((item) => {
     const product = findProductById(item.id);
@@ -200,7 +178,6 @@ function getCartLines() {
   });
 }
 
-// Все суммы считаются через reduce.
 function calculateTotals() {
   const lines = getCartLines();
 
@@ -222,8 +199,6 @@ function calculateTotals() {
   };
 }
 
-/* ---------- Счётчик и кнопки ---------- */
-
 function updateCartBadges() {
   const units = calculateTotals().units;
 
@@ -233,14 +208,12 @@ function updateCartBadges() {
   });
 }
 
-// Кнопка «В корзину» показывает, сколько штук уже лежит в корзине.
 function updateAddToCartButton(button, productId) {
   const quantity = getCartQuantity(productId);
 
   button.textContent = quantity > 0 ? `В корзине: ${quantity}` : 'В корзину';
 }
 
-// Общий обработчик клика «В корзину» для каталога и страницы товара.
 function handleAddToCartClick(productId, button) {
   const result = addToCart(productId);
   showToast(result.message);
@@ -252,7 +225,6 @@ function handleAddToCartClick(productId, button) {
 
 document.addEventListener('cart:changed', updateCartBadges);
 
-// Изменения из другой вкладки браузера.
 window.addEventListener('storage', (event) => {
   if (event.key !== null && event.key !== STORAGE_KEYS.cart && event.key !== STORAGE_KEYS.promo) {
     return;

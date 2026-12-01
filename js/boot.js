@@ -1,8 +1,3 @@
-/* =========================================================
-   boot.js — ранняя инициализация (подключается в <head> без defer).
-   Ставит класс js на <html>: CSS понимает, что скрипты работают.
-   ========================================================= */
-
 document.documentElement.classList.add('js');
 
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');

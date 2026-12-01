@@ -1,22 +1,5 @@
-/* =========================================================
-   validation.js — проверка и «отправка» форм.
-   Работает со всеми формами, у которых есть атрибут
-   data-validate: заявка (index, product), заказ (order),
-   обратная связь (contacts).
-
-   Состояния формы:
-   1. обычное;
-   2. есть ошибки — под полями тексты ошибок, сверху сводка;
-   3. отправка — кнопка заблокирована, текст «Отправляем…»;
-   4. успех — сообщение на странице, форма очищена.
-   Диалоги alert не используются. Данные никуда не отправляются:
-   отправка имитируется через setTimeout.
-   ========================================================= */
-
 const SUBMIT_DELAY_MS = 1200;
 const DIALOG_CLOSE_DELAY_MS = 1800;
-
-/* ---------- Правила проверки ---------- */
 
 function validateName(value) {
   if (value.length < 2) {
@@ -65,7 +48,6 @@ function validateDate(value) {
   return value >= getTodayString() ? '' : 'Дата связи не может быть в прошлом.';
 }
 
-// Правило подбирается по атрибуту name поля.
 const fieldValidators = {
   name: validateName,
   email: validateEmail,
@@ -81,7 +63,6 @@ function getFieldLabel(field) {
   return label ? label.textContent.trim().replace(/\s+/g, ' ') : field.name;
 }
 
-// Возвращает текст ошибки или пустую строку, если поле заполнено верно.
 function validateField(field) {
   if (field.type === 'checkbox') {
     return field.required && !field.checked
@@ -98,8 +79,6 @@ function validateField(field) {
   const validator = fieldValidators[field.name];
   return validator ? validator(value) : '';
 }
-
-/* ---------- Вывод ошибок ---------- */
 
 function getFieldWrapper(field) {
   return field.closest('.order-form__field') || field.parentElement;
@@ -133,7 +112,6 @@ function clearFieldError(field) {
   field.removeAttribute('aria-describedby');
 }
 
-// Проверяет поле и показывает или убирает ошибку. Возвращает true, если всё верно.
 function checkField(field) {
   const message = validateField(field);
 
@@ -145,8 +123,6 @@ function checkField(field) {
   clearFieldError(field);
   return true;
 }
-
-/* ---------- Счётчик символов в textarea ---------- */
 
 function initCounter(field) {
   if (field.tagName !== 'TEXTAREA' || !field.maxLength || field.maxLength < 0) {
@@ -170,13 +146,10 @@ function updateCounter(field) {
   }
 }
 
-/* ---------- Отправка ---------- */
-
 function generateOrderNumber() {
   return String(Date.now()).slice(-6);
 }
 
-// Текст успешного сообщения. Для заказа он содержит номер и сумму.
 function buildSuccessText(form) {
   if (form.dataset.formKind !== 'order') {
     return form.dataset.successText || 'Форма отправлена.';
@@ -204,7 +177,7 @@ function finishSubmit(form, formMessage, submitButton, defaultText) {
     clearCart();
   }
 
-  form.reset(); // reset убирает старые ошибки и сообщения
+  form.reset();
   setFormBusy(form, false, submitButton, defaultText);
   setMessage(formMessage, successText, 'success');
   formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -223,7 +196,6 @@ function handleSubmit(event, form, fields, formMessage) {
     return;
   }
 
-  // Проверяем все поля, а не только до первой ошибки.
   const invalidFields = fields.filter((field) => !checkField(field));
 
   if (invalidFields.length > 0) {
@@ -241,12 +213,17 @@ function handleSubmit(event, form, fields, formMessage) {
   setFormBusy(form, true, submitButton, defaultText);
   setMessage(formMessage, 'Отправляем данные…', 'info');
 
-  setTimeout(() => {
+  function cancelSubmit() {
+    clearTimeout(submitTimer);
+    setFormBusy(form, false, submitButton, defaultText);
+  }
+
+  const submitTimer = setTimeout(() => {
+    form.removeEventListener('reset', cancelSubmit);
     finishSubmit(form, formMessage, submitButton, defaultText);
   }, SUBMIT_DELAY_MS);
+  form.addEventListener('reset', cancelSubmit, { once: true });
 }
-
-/* ---------- Подключение формы ---------- */
 
 function initForm(form) {
   const fields = Array.from(form.querySelectorAll('input, select, textarea'))
@@ -255,7 +232,6 @@ function initForm(form) {
 
   fields.forEach(initCounter);
 
-  // Ошибка появляется, когда пользователь ушёл из непустого поля.
   form.addEventListener('focusout', (event) => {
     const field = event.target;
 
@@ -264,7 +240,6 @@ function initForm(form) {
     }
   });
 
-  // Пока у поля есть ошибка, перепроверяем его при каждом вводе.
   form.addEventListener('input', (event) => {
     const field = event.target;
 
@@ -289,7 +264,6 @@ function initForm(form) {
 
   form.addEventListener('submit', (event) => handleSubmit(event, form, fields, formMessage));
 
-  // Кнопка «Очистить» (type="reset") и form.reset() убирают ошибки и сообщение.
   form.addEventListener('reset', () => {
     fields.forEach(clearFieldError);
     setMessage(formMessage, '', '');

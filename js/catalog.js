@@ -1,10 +1,3 @@
-/* =========================================================
-   catalog.js — страница catalog.html.
-   Поиск, фильтры, сортировка, пагинация и вывод карточек.
-   Все карточки создаются через createElement, текст —
-   только через textContent.
-   ========================================================= */
-
 const PAGE_SIZE = 6;
 
 const productsContainer = document.querySelector('[data-products-container]');
@@ -22,7 +15,6 @@ const catalogEmpty = document.querySelector('.catalog-empty');
 const catalogTitle = document.querySelector('#catalog-results-title');
 const paginationNav = document.querySelector('[data-pagination]');
 
-// Состояние каталога: всё, что выбрал пользователь.
 const catalogState = {
   query: '',
   category: 'all',
@@ -33,8 +25,6 @@ const catalogState = {
   onlyFavorites: false,
   page: 1
 };
-
-/* ---------- Обработка данных (чистые функции) ---------- */
 
 function searchProducts(productList, query) {
   const normalizedQuery = query.trim().toLowerCase();
@@ -56,7 +46,6 @@ function filterProductsByCategory(productList, category) {
   return productList.filter((product) => product.category === category);
 }
 
-// Фильтр по цене с учётом скидки: сравниваем ту цену, которую видит покупатель.
 function filterProductsByPrice(productList, minPrice, maxPrice) {
   return productList.filter((product) => {
     const price = getDiscountedPrice(product);
@@ -84,7 +73,6 @@ function sortProducts(productList, sortType) {
   }
 }
 
-// Применяет к массиву все условия из состояния по очереди.
 function getPreparedProducts(productList, state) {
   let result = [...productList];
 
@@ -103,7 +91,6 @@ function getPreparedProducts(productList, state) {
   return sortProducts(result, state.sort);
 }
 
-// Пагинация: берём из массива только товары текущей страницы.
 function paginateProducts(productList, page, pageSize) {
   const totalPages = Math.max(1, Math.ceil(productList.length / pageSize));
   const currentPage = Math.min(Math.max(1, page), totalPages);
@@ -115,8 +102,6 @@ function paginateProducts(productList, page, pageSize) {
     totalPages
   };
 }
-
-/* ---------- Создание карточки ---------- */
 
 function createFavoriteButton(product) {
   const button = createElement('button', {
@@ -239,8 +224,6 @@ function createProductCard(product) {
   return card;
 }
 
-/* ---------- Вывод на страницу ---------- */
-
 function renderProducts(productsToRender) {
   productsContainer.replaceChildren(...productsToRender.map(createProductCard));
 }
@@ -318,7 +301,6 @@ function updateCatalog() {
   renderCount(preparedProducts.length, pageData);
   renderPagination(pageData);
 
-  // Пустое состояние: товаров по условиям нет.
   catalogEmpty.hidden = preparedProducts.length > 0;
 
   if (preparedProducts.length === 0) {
@@ -329,8 +311,6 @@ function updateCatalog() {
       : 'По выбранным условиям товары не найдены. Измените запрос или сбросьте фильтры.';
   }
 }
-
-/* ---------- Чтение элементов управления ---------- */
 
 function parsePriceValue(value) {
   if (value.trim() === '') {
@@ -346,7 +326,6 @@ function readPriceFilter() {
   const maxPrice = parsePriceValue(maxPriceInput.value);
   const isRangeWrong = minPrice !== null && maxPrice !== null && minPrice > maxPrice;
 
-  // Если диапазон задан неверно, показываем ошибку и не применяем цену.
   priceError.textContent = isRangeWrong
     ? 'Минимальная цена не может быть больше максимальной.'
     : '';
@@ -373,17 +352,13 @@ function readControls() {
   readPriceFilter();
 }
 
-// Любое изменение фильтров возвращает на первую страницу.
 function handleControlsChange() {
   readControls();
   catalogState.page = 1;
   updateCatalog();
 }
 
-/* ---------- События ---------- */
-
 function initCatalog() {
-  // Ссылка «Избранное» в меню ведёт на catalog.html?favorites=1
   const params = new URLSearchParams(window.location.search);
   onlyFavoritesCheckbox.checked = params.get('favorites') === '1';
 
@@ -428,11 +403,9 @@ function initCatalog() {
     catalogState.page = Number(button.dataset.page);
     updateCatalog();
 
-    // Кнопка, на которую нажали, исчезла при перерисовке — переносим фокус.
     catalogTitle.focus();
   });
 
-  // Количество в корзине могло измениться (в том числе в другой вкладке).
   document.addEventListener('cart:changed', () => {
     productsContainer.querySelectorAll('[data-action="add-to-cart"]:not(:disabled)').forEach((button) => {
       updateAddToCartButton(button, Number(button.dataset.productId));
@@ -445,7 +418,6 @@ function initCatalog() {
     }
   });
 
-  // Возврат на страницу кнопкой «Назад»: заново читаем поля фильтров.
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) {
       handleControlsChange();
